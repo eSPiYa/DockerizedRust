@@ -1,0 +1,12 @@
+* text=auto
+
+# Ensure Rust files use LF line endings
+*.rs text eol=lf
+Cargo.lock text eol=lf
+
+# Mark common binary artifacts as binary to disable diffs
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.rlib binary

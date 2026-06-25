@@ -1,0 +1,56 @@
+# Rust build artifacts
+/target/
+**/target/
+
+# Cargo generated files
+# (don't ignore Cargo.lock for apps — keep it if you want reproducible builds)
+
+# Incremental compilation / caches
+**/incremental/
+**/.fingerprint/
+
+# Rust/Cargo registries (local checkout caches)
+**/.cargo/registry/
+**/.cargo/git/
+
+# Compiled binary and linker artifacts
+*.rlib
+*.rmeta
+*.dSYM/
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Logs, profiling
+*.log
+logs/
+coverage/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Node modules (if using node tooling)
+node_modules/
+
+# Build output
+build/
+dist/
+
+# Docker / docker-compose
+# Environment files (may contain secrets)
+.env
+.env.*.local
+docker-compose.override.yml
+docker-compose.*.local.yml
+.docker/
+volumes/
