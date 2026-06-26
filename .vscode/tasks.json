@@ -4,12 +4,13 @@
         {
             "label": "cargo build",
             "type": "shell",
-            "command": "cargo",
+            "command": "sh",
             "args": [
-                "build"
+                "-lc",
+                "find . -maxdepth 2 -name Cargo.toml -print0 | while IFS= read -r -d '' file; do d=\"$(dirname \"$file\")\"; echo Building \"$d\"; (cd \"$d\" && cargo build) || exit 1; done"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/sample_app"
+                "cwd": "${workspaceFolder}"
             },
             "group": {
                 "kind": "build",
@@ -19,7 +20,8 @@
                 "$rustc"
             ],
             "presentation": {
-                "reveal": "always"
+                "reveal": "always",
+                "panel": "shared"
             }
         }
     ]

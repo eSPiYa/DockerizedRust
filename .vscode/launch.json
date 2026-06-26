@@ -15,5 +15,17 @@
             "stopOnEntry": false,
             "terminal": "integrated"
         }
+        ,
+        {
+            "name": "Debug hello_world (built binary)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/hello_world/target/debug/hello_world",
+            "args": [],
+            "cwd": "${workspaceFolder}/hello_world",
+            "preLaunchTask": "cargo build",
+            "stopOnEntry": false,
+            "terminal": "integrated"
+        }
     ]
 }
