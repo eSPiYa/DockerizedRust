@@ -1,0 +1,10 @@
+version: '3.9'
+
+services:
+  sample_app:
+    volumes:
+      - ./target/debug/sample_app:/app/sample_app:ro
+
+  hello_world:
+    volumes:
+      - ./target/debug/hello_world:/app/hello_world:ro

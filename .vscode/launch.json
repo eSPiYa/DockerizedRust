@@ -8,24 +8,82 @@
             "name": "Debug sample_app (built binary)",
             "type": "lldb",
             "request": "launch",
-            "program": "${workspaceFolder}/sample_app/target/debug/sample_app",
+            "program": "${workspaceFolder}/target/debug/sample_app",
+            "windows": {
+                "program": "${workspaceFolder}/target/debug/sample_app.exe"
+            },
             "args": [],
             "cwd": "${workspaceFolder}/sample_app",
             "preLaunchTask": "cargo build",
             "stopOnEntry": false,
             "terminal": "integrated"
-        }
-        ,
+        },
         {
             "name": "Debug hello_world (built binary)",
             "type": "lldb",
             "request": "launch",
-            "program": "${workspaceFolder}/hello_world/target/debug/hello_world",
+            "program": "${workspaceFolder}/target/debug/hello_world",
+            "windows": {
+                "program": "${workspaceFolder}/target/debug/hello_world.exe"
+            },
             "args": [],
             "cwd": "${workspaceFolder}/hello_world",
             "preLaunchTask": "cargo build",
             "stopOnEntry": false,
             "terminal": "integrated"
+        },
+        {
+            "name": "Debug sample_app (Docker)",
+            "type": "lldb",
+            "request": "custom",
+            "targetCreateCommands": [
+                "target create ${workspaceFolder}/target/debug/sample_app"
+            ],
+            "processCreateCommands": [
+                "gdb-remote 127.0.0.1:9001",
+                "breakpoint set --name sample_app::main --one-shot true",
+                "continue"
+            ],
+            "sourceMap": {
+                "/usr/src/app": "${workspaceFolder}/sample_app"
+            },
+            "cwd": "${workspaceFolder}/sample_app",
+            "postDebugTask": "docker-compose down"
+        },
+        {
+            "name": "Debug hello_world (Docker)",
+            "type": "lldb",
+            "request": "custom",
+            "targetCreateCommands": [
+                "target create ${workspaceFolder}/target/debug/hello_world"
+            ],
+            "processCreateCommands": [
+                "gdb-remote 127.0.0.1:9002",
+                "breakpoint set --name hello_world::main --one-shot true",
+                "continue"
+            ],
+            "sourceMap": {
+                "/usr/src/app": "${workspaceFolder}/hello_world"
+            },
+            "cwd": "${workspaceFolder}/hello_world"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Docker Debug All (Standard)",
+            "configurations": [
+                "Debug sample_app (Docker)",
+                "Debug hello_world (Docker)"
+            ],
+            "preLaunchTask": "docker-compose up (Standard)"
+        },
+        {
+            "name": "Docker Debug All (Fast)",
+            "configurations": [
+                "Debug sample_app (Docker)",
+                "Debug hello_world (Docker)"
+            ],
+            "preLaunchTask": "docker-compose up (Fast)"
         }
     ]
 }

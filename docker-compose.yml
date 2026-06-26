@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  sample_app:
+    build:
+      context: ./sample_app
+      dockerfile: Dockerfile
+      target: runtime
+    image: dockerizedrust_sample_app:latest
+
+  hello_world:
+    build:
+      context: ./hello_world
+      dockerfile: Dockerfile
+      target: runtime
+    image: dockerizedrust_hello_world:latest

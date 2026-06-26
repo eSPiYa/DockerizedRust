@@ -4,10 +4,9 @@
         {
             "label": "cargo build",
             "type": "shell",
-            "command": "sh",
+            "command": "cargo",
             "args": [
-                "-lc",
-                "find . -maxdepth 2 -name Cargo.toml -print0 | while IFS= read -r -d '' file; do d=\"$(dirname \"$file\")\"; echo Building \"$d\"; (cd \"$d\" && cargo build) || exit 1; done"
+                "build"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -19,6 +18,61 @@
             "problemMatcher": [
                 "$rustc"
             ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "docker-compose up (Standard)",
+            "type": "shell",
+            "command": "docker compose -f docker-compose.yml -f docker-compose.override.yml up -d --build && sleep 2",
+            "windows": {
+                "command": "docker compose -f docker-compose.yml -f docker-compose.override.yml up -d --build && timeout /t 2"
+            },
+            "dependsOn": [
+                "cargo build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "docker-compose up (Fast)",
+            "type": "shell",
+            "command": "docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.fast.yml up -d && sleep 2",
+            "windows": {
+                "command": "docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.fast.yml up -d && timeout /t 2"
+            },
+            "dependsOn": [
+                "cargo build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "docker-compose down",
+            "type": "shell",
+            "command": "docker",
+            "args": [
+                "compose",
+                "down"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
                 "panel": "shared"
